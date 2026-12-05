@@ -974,7 +974,13 @@ var PRICE = (function(){
   function load(){
     if(ready) return ready;
     ready = rpc('buyback_open').then(function(on){
-      var jobs=[ rpc('market_floor_source'), rpc('market_floor_by_rarity') ];
+      /* 캡슐에서 나오는 카드만 센 최저가(step136).
+
+         등급 전체로 세면 수상작 한 장의 호가가 그 등급의 '시세' 가
+         됩니다 -- HTX LEGENDARY 를 받은 사람에게 터보 LEGENDARY 의
+         239.84 가 자기 카드 값으로 보였습니다. 물량이 있는 카드만
+         세야 한 건에 흔들리지 않습니다. */
+      var jobs=[ rpc('market_floor_source'), rpc('market_floor_base_by_rarity') ];
       if(on===true){
         jobs.push(fetch(SB_URL+'/rest/v1/buyback_prices?select=capsule_id,rarity,price&enabled=is.true&price=gt.0',{headers:H})
           .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }));
