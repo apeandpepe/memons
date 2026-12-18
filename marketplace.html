@@ -1416,6 +1416,80 @@
     .mkm-side{height:calc(6 * 27px)}
   }
 
+  /* ===== 간단 거래 패널 =====
+     호가창을 감춘 카드에서 쓰는 모양. 지금 팔리는 값과 가장 높은
+     제안만 보여 주고, 나머지 입력은 버튼을 누를 때까지 접어 둡니다.
+     호가를 안 보여 주기로 한 이상, 가격을 직접 치게 두면 얼마가
+     적당한지 알 길이 없어서 아무 숫자나 넣게 됩니다. */
+  /* 두 가격이 한 상자 안에 선으로 나뉩니다. 따로 떼어 놓으면 둘 중
+     하나만 보고 결정하게 됩니다 -- 파는 값과 사겠다는 값은 나란히
+     있어야 의미가 있습니다. */
+  .mkm-qbox{border:1px solid var(--hair);border-radius:12px;padding:16px 17px;margin-bottom:14px}
+  .mkm-q + .mkm-q{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+  .mkm-q h4{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
+  .mkm-qv{display:flex;align-items:baseline;gap:7px;margin-bottom:14px}
+  .mkm-qv b{font-size:30px;font-weight:800;letter-spacing:-.8px;color:var(--text);
+    font-variant-numeric:tabular-nums}
+  .mkm-qv small{font-size:12.5px;color:var(--muted)}
+  .mkm-qv .none{font-size:19px;font-weight:600;color:var(--faint);letter-spacing:0}
+  .mkm-qb{width:100%;font:inherit;font-size:15px;font-weight:800;letter-spacing:.3px;
+    border-radius:11px;padding:15px;cursor:pointer;transition:.15s}
+  .mkm-qb.fill{color:#100d05;border:0;
+    background:linear-gradient(140deg,var(--gold-a),var(--gold))}
+  .mkm-qb.fill:hover:not(:disabled){filter:brightness(1.08)}
+  .mkm-qb.line{color:var(--gold);background:transparent;border:1px solid var(--line)}
+  .mkm-qb.line:hover:not(:disabled){background:rgba(241,193,76,.09)}
+  .mkm-qb:disabled{opacity:.4;cursor:not-allowed}
+  .mkm-qhint{font-size:12.5px;color:var(--muted);text-align:center;margin-top:14px;
+    padding-top:14px;border-top:1px solid var(--hair)}
+  .mkm-qhint:empty{display:none}
+
+  /* 제안값 입력. 상자 밖으로 나가지 않고 그 자리에서 펼칩니다 --
+     얼마를 부를지는 바로 위의 두 숫자를 보고 정하는 것이라, 그
+     숫자가 사라지면 기준이 없어집니다. */
+  .mkm-qoff{margin-top:16px}
+  .mkm-qoff h4{font-size:12.5px;font-weight:600;color:var(--text);margin:0 0 8px}
+  .mkm-qin{position:relative;margin-bottom:10px}
+  .mkm-qin input{width:100%;box-sizing:border-box;background:var(--panel2);
+    border:1px solid var(--gold);border-radius:11px;color:var(--text);font:inherit;
+    font-size:17px;font-weight:700;padding:14px 62px 14px 15px;outline:none;
+    -moz-appearance:textfield}
+  .mkm-qin input::-webkit-outer-spin-button,
+  .mkm-qin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .mkm-qin span{position:absolute;right:15px;top:50%;transform:translateY(-50%);
+    font-size:12.5px;color:var(--muted);pointer-events:none}
+  .mkm-qcancel{display:block;width:100%;margin-top:11px;background:none;border:0;
+    font:inherit;font-size:12.5px;color:var(--muted);text-decoration:underline;
+    cursor:pointer;padding:0}
+  .mkm-qcancel:hover{color:var(--text)}
+
+  /* 간단 모드에서 접히는 것들. 모드 탭까지 같이 접습니다 -- 살지
+     팔지 고르는 줄이 먼저 나오면 두 숫자를 보기 전에 결정하라는 말이
+     됩니다. */
+  .mkm-act.simple:not(.open) > .mkm-mode,
+  .mkm-act.simple:not(.open) > .mkm-row,
+  .mkm-act.simple:not(.open) > .mkm-lab,
+  .mkm-act.simple:not(.open) > .mkm-input,
+  .mkm-act.simple:not(.open) > .mkm-floor,
+  .mkm-act.simple:not(.open) > .mkm-total,
+  .mkm-act.simple:not(.open) > .mkm-note,
+  .mkm-act.simple:not(.open) > #mGo{display:none!important}
+  /* 펼친 뒤에는 두 장짜리 카드가 자리를 두 번 차지합니다. */
+  .mkm-act.simple.open .mkm-qbox{display:none}
+  .mkm-simple{display:none}
+  .mkm-act.simple .mkm-simple{display:block}
+  .mkm-act.simple.open .mkm-simple{display:none}
+
+  /* 체결 내역을 날짜·가격 두 칸 표로 */
+  .mkm-act.simple .mkm-hist{max-height:none}
+  .mkm-sh{display:grid;grid-template-columns:1fr auto;gap:0 14px;font-size:13px}
+  .mkm-sh .hd{font-size:11px;letter-spacing:.6px;color:var(--faint);
+    padding-bottom:9px;border-bottom:1px solid var(--hair)}
+  .mkm-sh .d{color:var(--muted);padding:11px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .mkm-sh .v{text-align:right;padding:11px 0;font-weight:700;color:var(--text);
+    border-bottom:1px solid rgba(255,255,255,.04);font-variant-numeric:tabular-nums}
+  .mkm-sh .v small{font-size:10.5px;color:var(--muted);font-weight:500;margin-left:3px}
+
   /* ===== 호가창 감추기 =====
      HTX·TURBO 카드는 매수벽을 운영이 받치고 있어 호가 목록이 그대로
      보이면 가격이 어떻게 만들어지는지가 그대로 드러납니다. 목록만
@@ -1934,6 +2008,32 @@
         </section>
 
         <div class="mkm-act">
+          <!-- 간단 패널. 호가를 감춘 카드에서만 보입니다. -->
+          <div class="mkm-simple" id="mSimple">
+            <div class="mkm-qbox">
+              <div class="mkm-q">
+                <h4>Asking price</h4>
+                <div class="mkm-qv" id="mAskV"></div>
+                <button class="mkm-qb fill" id="mBuyNow">Buy now</button>
+              </div>
+              <div class="mkm-q">
+                <h4>Highest offer</h4>
+                <div class="mkm-qv" id="mBidV"></div>
+                <button class="mkm-qb line" id="mOfferBtn">Make an offer</button>
+                <div class="mkm-qoff" id="mOfferBox" hidden>
+                  <h4>Your offer</h4>
+                  <div class="mkm-qin">
+                    <input id="mOfferIn" type="number" step="0.01" min="0" inputmode="decimal">
+                    <span>USDT</span>
+                  </div>
+                  <button class="mkm-qb fill" id="mOfferGo">Offer</button>
+                  <button class="mkm-qcancel" id="mOfferCancel">Cancel</button>
+                </div>
+              </div>
+              <div class="mkm-qhint" id="mSimpleHint"></div>
+            </div>
+          </div>
+
           <div class="mkm-mode" id="mMode" hidden>
             <button class="mkm-tab on" data-m="buy">BUY</button>
             <button class="mkm-tab" data-m="sell">SELL</button>
@@ -2307,8 +2407,13 @@
     var hb=bookHidden(cur);
     var bookEl=document.querySelector('.mkm-book');
     var topEl=document.querySelector('.mkm-top');
+    var actEl=document.querySelector('.mkm-act');
     if(bookEl){ bookEl.classList.toggle('nobook', hb); bookEl.hidden=false; }
     if(topEl) topEl.classList.toggle('nobook', hb);
+    /* 간단 패널은 접힌 상태로 시작합니다. 카드를 들고 있으면
+       setMode 가 펼칩니다 -- 팔 길이 없으면 곤란하니까요. */
+    if(actEl){ actEl.classList.toggle('simple', hb); actEl.classList.remove('open'); }
+    offerShow(false);   /* 다른 카드를 열면 앞 카드에 치던 값은 버립니다 */
 
     $m('mDepth').innerHTML='<div class="mkm-none">Loading…</div>';
     $m('mHist').innerHTML='';
@@ -2556,13 +2661,33 @@
                            '&select=*',{headers:H});
       var st=(await sres.json())[0]||{};
 
-      $m('mStats').innerHTML=
+      var actS=document.querySelector('.mkm-act');
+      var simpleS = actS && actS.classList.contains('simple');
+      /* 30일 고·저·평균은 호가를 되짚어 보게 만듭니다. 감춘 화면에서는
+         빼고, 제목만 'Sale history' 로 바꿉니다. */
+      $m('mStats').innerHTML = simpleS ? '' :
         '<div class="mkm-stat"><span>30D AVG</span><b>'+(st.avg_30d!=null?num(st.avg_30d):'—')+'</b></div>'+
         '<div class="mkm-stat"><span>30D HIGH</span><b>'+(st.high_30d!=null?num(st.high_30d):'—')+'</b></div>'+
         '<div class="mkm-stat"><span>30D LOW</span><b>'+(st.low_30d!=null?num(st.low_30d):'—')+'</b></div>';
+      var hh=document.querySelector('.mkm-trades h3');
+      if(hh) hh.textContent = simpleS ? 'Sale history' : 'Trades';
+
+      var act=document.querySelector('.mkm-act');
+      var simple = act && act.classList.contains('simple');
 
       if(!t.length){
         $m('mHist').innerHTML='<div class="mkm-none">No trades yet.</div>';
+      }else if(simple){
+        /* 날짜와 값 두 칸. 매수·매도 방향은 빼 둡니다 -- 호가를 감춘
+           화면에서 누가 먼저 움직였는지는 같은 것을 다시 말해 줍니다. */
+        $m('mHist').innerHTML='<div class="mkm-sh">'+
+          '<span class="hd">Date</span><span class="hd" style="text-align:right">Price</span>'+
+          t.map(function(x){
+            var d=new Date(x.created_at);
+            return '<span class="d">'+
+                   d.toLocaleDateString('en-US',{month:'short',day:'2-digit'})+'</span>'+
+                   '<span class="v">'+num(x.price)+'<small>USDT</small></span>';
+          }).join('')+'</div>';
       }else{
         $m('mHist').innerHTML=t.map(function(x){
           var d=new Date(x.created_at);
@@ -3510,6 +3635,69 @@
   }
 
 
+  /* 간단 패널의 두 숫자와 버튼 상태. 값은 market_list 가 준 것을
+     그대로 씁니다 -- 호가를 따로 읽지 않으므로 이 둘이 전부입니다. */
+  function fillSimple(){
+    var act=document.querySelector('.mkm-act');
+    if(!act || !act.classList.contains('simple') || !cur) return;
+
+    var put=function(id,v){
+      var el=$m(id); if(!el) return;
+      el.innerHTML = (v==null)
+        ? '<span class="none">None</span>'
+        : '<b>'+num(v)+'</b> <small>USDT</small>';
+    };
+    put('mAskV', cur.ask);
+    put('mBidV', cur.bid);
+
+    var on = !!(window.MEMONS && MEMONS.connected);
+    var buy=$m('mBuyNow'), off=$m('mOfferBtn');
+    if(buy) buy.disabled = !on || cur.ask==null;
+    if(off) off.disabled = !on;
+
+    var hint=$m('mSimpleHint');
+    if(hint){
+      hint.textContent = offering ? 'The owner can accept your offer.'
+        : (!on ? 'Connect your wallet to buy or make an offer.'
+        : (cur.ask==null ? 'Nothing is listed right now. You can still make an offer.' : ''));
+    }
+  }
+
+  /* 제안 입력을 그 자리에서 펼치고 접습니다. 펼치는 동안 '제안하기'
+     버튼은 자리를 비켜 줍니다 -- 같은 일을 하는 버튼이 둘이 되면
+     어느 쪽이 보내는 쪽인지 알 수 없습니다. */
+  var offering=false;
+  function offerShow(on){
+    offering=!!on;
+    var btn=$m('mOfferBtn'), box=$m('mOfferBox');
+    if(btn) btn.hidden=offering;
+    if(box) box.hidden=!offering;
+    if(!offering) fillSimple();
+  }
+
+  /* 버튼에 지금 보낼 값을 그대로 적습니다. 누르기 전에 얼마가 나가는지
+     읽을 수 있어야 합니다. */
+  function offerSync(){
+    var go=$m('mOfferGo'), v=Number($m('mOfferIn').value);
+    if(!go) return;
+    var floor=Number((cur&&cur.floor)||0);
+    var bad = !(v>0) || v<floor;
+    go.disabled=bad;
+    go.textContent = bad ? 'Offer' : 'Offer '+num(v)+' USDT';
+    var hint=$m('mSimpleHint');
+    if(hint) hint.textContent = (v>0 && v<floor)
+      ? 'The lowest allowed offer is '+num(floor)+' USDT.'
+      : 'The owner can accept your offer.';
+  }
+
+  /* 접힌 패널을 펼칩니다. 제안하기를 눌렀을 때와, 카드를 들고 있어
+     팔 수 있을 때입니다. */
+  function simpleOpen(m){
+    var act=document.querySelector('.mkm-act');
+    if(act) act.classList.add('open');
+    setMode(m||'buy');
+  }
+
   function setMode(m){
     if(m==='sell' && !(mine && mine.owned.length)) m='buy';
     mode=m;
@@ -3537,6 +3725,12 @@
     $m('mPrice').value = seed.toFixed(2);
     $m('mQty').value = 1;
     onPrice();
+
+    /* 카드를 들고 있으면 간단 패널을 접어 두지 않습니다. 파는 쪽은
+       값을 직접 정해야 하고, 그 입력이 접혀 있으면 길이 없습니다. */
+    var act=document.querySelector('.mkm-act');
+    if(act && act.classList.contains('simple') && canSell) act.classList.add('open');
+    fillSimple();
   }
 
   /* How many of these can be done at once. Selling is bounded by what is in
@@ -3696,6 +3890,10 @@
     gateHide();
     busy=true;
     var go=$m('mGo'); var label=go.textContent; go.disabled=true; go.textContent='…';
+    /* 제안 입력으로 들어온 경우 눌린 버튼은 이쪽입니다. 저쪽만 '…'
+       으로 바꾸면 누른 자리는 아무 반응이 없어 보입니다. */
+    var og=$m('mOfferGo'), oLabel=og?og.textContent:'';
+    if(offering && og){ og.disabled=true; og.textContent='…'; }
 
     var qty=Math.max(1, Math.floor(Number($m('mQty').value)||1));
     var me=String(MEMONS.address).toLowerCase();
@@ -3845,6 +4043,16 @@
          which reads, from the outside, as the button doing nothing at all.
          A refused trade is exactly when the reason matters most. */
       if(failed) note(failed,true);
+
+      /* 간단 패널에서는 mNote 가 접혀 있어 아무것도 안 보입니다.
+         결과를 안내줄에 옮겨 적고, 통한 경우에만 입력을 닫습니다 --
+         거절당했으면 친 값이 남아 있어야 고쳐서 다시 보냅니다. */
+      if(og){ og.disabled=false; og.textContent=oLabel; }
+      if(offering){
+        var h=$m('mSimpleHint');
+        if(failed){ if(h) h.textContent=failed; }
+        else{ offerShow(false); if(result && h) h.textContent=result; }
+      }
     }
   }
 
@@ -4785,6 +4993,44 @@
   $m('mQPlus').onclick =function(){ var i=$m('mQty'); i.value=(Number(i.value)||1)+1; onPrice(); };
   $m('mGo').onclick=submit;
 
+  /* 바로 사기: 지금 걸린 가장 싼 매도를 한 장 집습니다. 값을 입력할
+     일이 없으므로 그대로 submit 으로 넘깁니다. */
+  $m('mBuyNow').onclick=function(){
+    if(!cur || cur.ask==null) return;
+    mode='buy';
+    $m('mPrice').value=Number(cur.ask).toFixed(2);
+    $m('mQty').value=1;
+    onPrice();
+    submit();
+  };
+
+  /* 제안하기: 두 숫자를 그대로 둔 채 그 아래에 값만 받습니다. 가장
+     높은 제안이 있으면 그보다 한 칸 위에서 시작합니다. */
+  $m('mOfferBtn').onclick=function(){
+    if(!cur) return;
+    var seed = cur.bid!=null ? Number(cur.bid)+1
+             : (cur.floor!=null ? Number(cur.floor) : 1);
+    $m('mOfferIn').value=Math.max(seed, Number(cur.floor||0), 0.01).toFixed(2);
+    offerShow(true);
+    offerSync();
+    $m('mOfferIn').focus();
+  };
+  $m('mOfferIn').oninput=offerSync;
+  $m('mOfferIn').onkeydown=function(e){ if(e.key==='Enter') $m('mOfferGo').click(); };
+  $m('mOfferCancel').onclick=function(){ offerShow(false); };
+
+  /* 보내는 길은 하나입니다. 접힌 입력란에 값을 옮겨 두고 같은
+     submit 을 씁니다 -- 잔고·바닥가 검사가 그 안에 있습니다. */
+  $m('mOfferGo').onclick=function(){
+    var v=Number($m('mOfferIn').value);
+    if(!(v>0)) return;
+    mode='buy';
+    $m('mPrice').value=v.toFixed(2);
+    $m('mQty').value=1;
+    onPrice();
+    submit();
+  };
+
   function open(id){ openCard(id); }
 
   async function loadBalance(){
@@ -4914,6 +5160,7 @@
   pollStart();
   document.addEventListener('memons:connected', function(){
     loadBalance();
+    fillSimple();
     myCards=null;
     if(tab==='sell') loadMyCards().then(apply);
   });
